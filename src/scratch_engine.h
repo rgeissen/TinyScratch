@@ -136,6 +136,7 @@ typedef struct ts_engine {
 
     double      man;            /* the manual playhead, 0..1 (the Turntable knob) */
     double      pos;            /* where the playhead actually is: man or the clip, through Drag */
+    int         live_on;        /* live_mod: 1 while the record sounds or a clip moves it (the last sample's); `pos` is then the Turntable as the sound has it */
     double      target;         /* where it is heading */
     float       vel_out;        /* samples per sample at the playhead (pitch) */
 

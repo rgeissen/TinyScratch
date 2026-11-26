@@ -509,6 +509,12 @@ static int ts_get_param(void *h, const char *key, char *buf, int cap)
     if (strcmp(key, "rview") == 0) return ts_engine_rview(in->eng, buf, cap);     /* the Remote UI's (web_ui.html): see scratch_engine.h */
     if (strcmp(key, "rclip") == 0) return ts_engine_rclip(in->eng, buf, cap);
     if (strcmp(key, "rpads") == 0) return ts_engine_rpads(in->eng, buf, cap);
+    /* Modulation, live: where the playhead is now on the Turntable's own 0..1 (a clip's scratch, a cue playing on, the knob through
+     * Drag), while the record sounds or a clip moves it; {} otherwise */
+    if (strcmp(key, "live_mod") == 0) {
+        if (!in->eng->live_on) return snprintf(buf, (size_t)cap, "{}");
+        return snprintf(buf, (size_t)cap, "{\"turntable\":%.4f}", in->eng->pos);
+    }
     if (strcmp(key, "state") == 0) {
         char st[2048];
         int n = build_state(in, st, sizeof st);

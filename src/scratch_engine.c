@@ -3193,6 +3193,7 @@ void ts_engine_render(ts_engine_t *e, float *out, int frames)
             e->hand_gate[hcol] = 0;
         }
         if (live && clip == 0 && e->gate > 0.5f) e->hand_gate[hcol] = 1;
+        e->live_on = e->gate > 0.0f || (live && clip > 0) || e->cue_on;     /* live_mod: the fader open, or a clip or a cue moving the record */
     }
 }
 
